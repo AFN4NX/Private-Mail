@@ -1,756 +1,260 @@
+<div align="center">
+
 # PrivateMail
 
-### A Self-Hosted, Multi-Mailbox IMAP Workspace
+**Your inbox. Your infrastructure. Your rules.**
 
-**PrivateMail** is a self-hosted, receive-only email workspace designed to bring multiple IMAP mailboxes, custom receiving domains, and email aliases into one clean, responsive interface.
+A lightweight, self-hosted email workspace for managing multiple IMAP inboxes,<br>
+custom domains and email aliases from a single, beautifully simple interface.
 
-It provides centralized inbox management, automated mailbox synchronization, email search, verification-code extraction, alias management, and a Progressive Web App (PWA) experience — all running on your own hosting environment.
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Self Hosted](https://img.shields.io/badge/Self--Hosted-18181B?style=for-the-badge&logo=serverfault&logoColor=A3E635)](#getting-started)
+[![PWA](https://img.shields.io/badge/PWA-Ready-A3E635?style=for-the-badge&logo=pwa&logoColor=18181B)](#install-as-an-app)
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/AFN4NX/Private-Mail](https://github.com/AFN4NX/Private-Mail)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-AFN4NX%2FPrivate--Mail-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-AFN4NX%2FPrivate--Mail-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository">
-&#x20; \</a>
-&#x20; \<img src="[https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge\&logo=php\&logoColor=white)" alt="PHP 8.1+">
-&#x20; \<img src="[https://img.shields.io/badge/Platform-Self--Hosted-84CC16?style=for-the-badge](https://img.shields.io/badge/Platform-Self--Hosted-84CC16?style=for-the-badge)" alt="Self Hosted">
-&#x20; \<img src="[https://img.shields.io/badge/Interface-Responsive-0EA5E9?style=for-the-badge](https://img.shields.io/badge/Interface-Responsive-0EA5E9?style=for-the-badge)" alt="Responsive">
-&#x20; \<img src="[https://img.shields.io/badge/PWA-Enabled-5A0FC8?style=for-the-badge&logo=pwa](https://img.shields.io/badge/PWA-Enabled-5A0FC8?style=for-the-badge\&logo=pwa)" alt="PWA">
-\</p>
+[![Stars](https://img.shields.io/github/stars/AFN4NX/Private-Mail?style=flat-square&color=84CC16)](https://github.com/AFN4NX/Private-Mail/stargazers)
+[![Issues](https://img.shields.io/github/issues/AFN4NX/Private-Mail?style=flat-square&color=84CC16)](https://github.com/AFN4NX/Private-Mail/issues)
+[![Last commit](https://img.shields.io/github/last-commit/AFN4NX/Private-Mail?style=flat-square&color=84CC16)](https://github.com/AFN4NX/Private-Mail/commits/main/)
 
----
+[Features](#features) · [Installation](#getting-started) · [Configuration](#configuration) · [Security](#security) · [Contributing](#contributing)
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Initial Configuration](#initial-configuration)
-- [IMAP Configuration](#imap-configuration)
-- [Receiving Domain Configuration](#receiving-domain-configuration)
-- [Mailbox & Alias Management](#mailbox--alias-management)
-- [Progressive Web App](#progressive-web-app)
-- [Security](#security)
-- [Backup & Restore](#backup--restore)
-- [Project Structure](#project-structure)
-- [Troubleshooting](#troubleshooting)
-- [Development](#development)
-- [Contributing](#contributing)
-- [License](#license)
-- [Author](#author)
+</div>
 
 ---
 
-## Overview
+## Why PrivateMail?
 
-PrivateMail is built for users who want complete control over their email-receiving workflow without relying on a third-party webmail interface.
+Managing separate webmail interfaces should not be part of your daily routine. PrivateMail brings your existing receiving mailboxes together in a dedicated workspace that you deploy and manage yourself.
 
-Instead of managing individual inboxes separately, PrivateMail connects to multiple IMAP accounts and presents their messages through a centralized workspace.
+Built around a minimal PHP and SQLite architecture, it combines a responsive interface with practical tools for organizing incoming messages and addresses. It is particularly useful for personal domains, catch-all inboxes and multi-mailbox workflows.
 
-The application also supports receiving domains and email aliases, allowing multiple addresses to be managed through connected mailboxes.
-
-### Core Concept
-
-```text
-                    Receiving Domains
-                           |
-                    MX / Catch-all
-                           |
-                           v
-                  Existing Mail Server
-                           |
-                         IMAP
-                           |
-                           v
-                  +------------------+
-                  |    PrivateMail   |
-                  +------------------+
-                           |
-              +------------+------------+
-              |            |            |
-              v            v            v
-          Mailbox 1    Mailbox 2    Mailbox 3
-              |            |            |
-              +------------+------------+
-                           |
-                           v
-                  Centralized Inbox
-                           |
-              +------------+------------+
-              |            |            |
-              v            v            v
-           Search       Aliases       PWA
-              |
-              v
-        Email Management
-```
-
-PrivateMail does not operate an SMTP server or independently deliver outgoing emails. It connects to existing mail infrastructure through IMAP.
-
----
+> [!IMPORTANT]
+> PrivateMail is a **receive-only IMAP client**, not an email hosting service or SMTP server. You need an existing mail provider or mail server to receive messages. Sending and replying to emails are outside the scope of the application.
 
 ## Features
 
-### 1. Unified Inbox
+| Module | Capabilities |
+| :--- | :--- |
+| 📥 **Unified inbox** | Multiple IMAP connections, mailbox filters, message previews, search and read status |
+| ✉️ **Message viewer** | HTML and plain-text messages, recipient details and trash actions |
+| 🔑 **Verification codes** | Code detection and convenient copy controls |
+| 🌐 **Custom domains** | Associate receiving domains with connected mailboxes |
+| 🪄 **Address manager** | Random and custom aliases, address search, copying and filtered inboxes |
+| 🎨 **Adaptive interface** | Light, dark and system themes with a responsive mobile and desktop layout |
+| 🔄 **Synchronization** | Adjustable automatic refresh and mailbox synchronization |
+| 📱 **Progressive Web App** | Home-screen installation, standalone display and an offline fallback |
+| 🛡️ **Account controls** | Password authentication and session management |
+| 📦 **Portability** | Guided initial setup, backup and restoration |
 
-Manage emails from multiple connected IMAP mailboxes in a single interface.
+## How it works
 
-- Centralized inbox view.
-- Multi-mailbox synchronization.
-- Individual mailbox filtering.
-- Email subject and sender previews.
-- Unread message indicators.
-- Automatic read-status synchronization.
-- Configurable automatic refresh.
-- Email timestamps displayed in Asia/Dhaka timezone.
+```mermaid
+flowchart TD
+    A[Incoming email] --> B[Domain MX and mail routing]
+    B --> C[Existing mail server]
+    C --> D[IMAP mailboxes]
+    D --> E[PrivateMail]
+    E --> F[Unified inbox]
+    E --> G[Address manager]
+    E --> H[Desktop and mobile PWA]
+    style E fill:#A3E635,stroke:#84CC16,color:#18181B
+```
 
-### 2. Email Management
+PrivateMail reads messages from your mail infrastructure through IMAP. Aliases organize the addresses you use; the actual delivery of those messages remains the responsibility of your mail server.
 
-A streamlined email-reading experience with useful message actions.
+## Getting started
 
-- Full email content rendering.
-- HTML and plain-text email support.
-- Sender and recipient information.
-- Email preview.
-- Search through stored messages.
-- Copy recipient email addresses.
-- Mark messages as read.
-- Move messages to the server's Trash folder.
+### Requirements
 
-### 3. Verification Code Detection
+| Component | Requirement |
+| :--- | :--- |
+| PHP | 8.1 or later with compatible extensions |
+| Database | SQLite via PDO |
+| Web server | Apache recommended |
+| PHP extensions | `pdo_sqlite`, `mbstring`, `imap`, `openssl`, `dom` |
+| Network | Access to your provider's IMAP endpoint |
+| Transport | HTTPS for production |
+| Permissions | Application runtime directories writable by the web server |
 
-PrivateMail includes an email classification component that identifies verification codes from supported email content.
-
-- Automatic verification-code extraction.
-- Dedicated verification-code display.
-- One-click code copying.
-- Email categorization.
-- Structured message previews.
-
-### 4. Multi-Mailbox Support
-
-Connect and manage multiple IMAP accounts.
-
-- Add multiple mailbox connections.
-- Configure individual IMAP credentials.
-- Support SSL/TLS and STARTTLS connection options.
-- Configure mailbox folders.
-- Test connections before saving.
-- Manage mailbox configurations through the application.
-
-### 5. Email Alias Management
-
-Create and manage receiving addresses associated with configured domains.
-
-- Random address generation.
-- Custom email address creation.
-- Multiple receiving domains.
-- Individual address management.
-- Search and sorting.
-- Copy addresses instantly.
-- Open an inbox filtered by a specific address.
-- Delete existing addresses.
-
-### 6. Domain Management
-
-Connect multiple receiving domains to configured mailboxes.
-
-- Multiple domain support.
-- Domain-to-mailbox association.
-- Random-domain address generation.
-- Custom-domain address generation.
-- Receiving-domain configuration.
-
-**Important:** Your domain's MX records and catch-all routing must already deliver incoming messages to a mailbox accessible through IMAP.
-
-### 7. Progressive Web App (PWA)
-
-PrivateMail includes PWA support for an app-like experience.
-
-- Installable on supported devices.
-- Standalone application mode.
-- Custom application icons.
-- Web app manifest.
-- Service worker integration.
-- Offline fallback page.
-- Responsive mobile interface.
-- App-style navigation.
-
-### 8. User Interface & Customization
-
-Designed with a modern, responsive interface.
-
-- Dark theme.
-- Light theme.
-- System theme.
-- Customizable appearance.
-- Responsive desktop and mobile layouts.
-- Animated interface elements.
-- Configurable visual effects.
-- Adjustable inbox refresh intervals.
-
-### 9. Backup & Restore
-
-PrivateMail provides a backup and restoration workflow to help migrate or recover application data.
-
-- Application backup.
-- Backup restoration.
-- Migration support.
-
-Always keep an independent copy of your backups in a secure location.
-
----
-
-## Technology Stack
-
-PrivateMail uses a lightweight PHP-based architecture.
-
-| Technology           | Purpose                         |
-| -------------------- | ------------------------------- |
-| PHP 8.1+             | Backend application             |
-| SQLite               | Persistent application database |
-| PDO                  | Database access                 |
-| IMAP                 | Mailbox connectivity            |
-| HTML5                | Application structure           |
-| CSS3                 | Responsive interface            |
-| JavaScript           | Client-side interactions        |
-| Service Worker       | PWA functionality               |
-| Web App Manifest     | Installable application         |
-| Apache / `.htaccess` | Web server configuration        |
-
----
-
-## Architecture
-
-The application follows a modular PHP architecture.
-
-### Backend Components
-
-| Component             | Responsibility                           |
-| --------------------- | ---------------------------------------- |
-| `bootstrap.php`       | Application initialization               |
-| `Auth.php`            | Authentication                           |
-| `Security.php`        | Security and CSRF protection             |
-| `Database.php`        | Database operations                      |
-| `MailService.php`     | IMAP operations                          |
-| `MultiMailbox.php`    | Multi-mailbox synchronization            |
-| `MailboxRegistry.php` | Mailbox and domain registration          |
-| `MailClassifier.php`  | Email classification and code extraction |
-| `SettingsService.php` | Application settings                     |
-| `BackupService.php`   | Backup operations                        |
-| `SetupService.php`    | Initial installation                     |
-
-### API Layer
-
-The application uses PHP API endpoints for inbox operations, mailbox status, aliases, and message actions.
-
----
-
-## Requirements
-
-Before installing PrivateMail, make sure your hosting environment meets the following requirements.
-
-### Server Requirements
-
-| Requirement        | Minimum                      |
-| ------------------ | ---------------------------- |
-| PHP                | 8.1 or newer                 |
-| Database           | SQLite                       |
-| Web server         | Apache recommended           |
-| HTTPS              | Required for production      |
-| Storage            | Writable application storage |
-| Database directory | Writable                     |
-
-### Required PHP Extensions
-
-The following PHP extensions are required:
-
-- `pdo_sqlite`
-- `mbstring`
-- `imap`
-- `openssl`
-- `dom`
-
-You can verify installed extensions using:
+Check your PHP environment:
 
 ```bash
 php -v
 php -m
 ```
 
-Check that all required extensions are enabled in your PHP configuration.
+For PHP 8.4 and later, IMAP may need to be installed separately through PECL or your hosting provider's extension packages. Use a currently supported PHP version where possible.
 
----
-
-## Installation
-
-### Step 1 — Download the Repository
-
-Clone the repository:
+### 1. Download PrivateMail
 
 ```bash
 git clone https://github.com/AFN4NX/Private-Mail.git
-```
-
-Navigate into the project:
-
-```bash
 cd Private-Mail
 ```
 
-Alternatively, download the ZIP archive from GitHub and extract it.
+Alternatively, [download the ZIP archive](https://github.com/AFN4NX/Private-Mail/archive/refs/heads/main.zip) and extract it.
 
-### Step 2 — Upload to Your Hosting
+### 2. Deploy to your web server
 
-Upload the project files to your web hosting document root.
+Place the application files in your selected site's document root, such as `public_html/` on cPanel. Enable the required PHP extensions and make sure the web server can write to `database/` and the runtime `storage/` directory. Allow the installer to create runtime directories as needed.
 
-For example:
+Apache deployments should honor the repository's `.htaccess` rules. If using another web server, configure equivalent access restrictions before making the application public. Never use world-writable permissions as a shortcut.
 
-```text
-public_html/
-```
+### 3. Run the setup wizard
 
-Make sure the project entry point is accessible through your domain.
+Open `https://mail.example.com/setup.php` in your browser, replacing the example hostname with your own.
 
-### Step 3 — Verify PHP Requirements
+1. Check the environment requirements.
+2. Obtain the private setup token from `storage/setup-token.php` using your server's file manager or SSH.
+3. Set an application password and complete the installation.
+4. Add your first IMAP connection and receiving domain when ready.
+5. Choose your appearance and refresh preferences.
 
-Confirm that the required PHP extensions are installed and enabled.
+Keep the setup token private. After setup, sign in to your new workspace.
 
-For cPanel users:
+## Configuration
 
-1. Open cPanel.
-2. Navigate to Select PHP Version or PHP Extensions.
-3. Select PHP 8.1 or newer.
-4. Enable the required extensions.
-5. Save the configuration.
+### IMAP connections
 
-The exact menu names depend on your hosting provider.
+Open the mailbox configuration interface and enter the settings supplied by your email provider.
 
-### Step 4 — Configure Directory Permissions
+| Setting | Example |
+| :--- | :--- |
+| Mailbox name | Personal Inbox |
+| Host | `imap.example.com` |
+| Port | `993` |
+| Encryption | SSL/TLS |
+| Username | `inbox@example.com` |
+| Password | Your mailbox password or provider-issued app password, if supported |
+| Folder | `INBOX` |
 
-PrivateMail needs writable storage and database directories.
+Use the connection test before saving. Port `143` with STARTTLS may also be used when supported by your provider. Do not disable certificate validation to work around TLS errors.
 
-The application automatically attempts to create the required storage directories during setup.
+### Domains and aliases
 
-Ensure that the web server user has permission to write to:
+To use addresses such as `hello@example.com`:
 
-```text
-storage/
-database/
-```
+- Configure the domain's MX records and receiving rules with your mail provider.
+- Route the intended addresses to a mailbox connected to PrivateMail, using catch-all or equivalent routing if desired.
+- Associate the domain with that mailbox in PrivateMail.
+- Create a custom or randomly generated address and verify delivery with a test message.
 
-Use restrictive permissions wherever possible. Avoid `777` permissions.
+Registering or deleting an alias inside PrivateMail does not itself create or remove mail-server routing rules.
 
-### Step 5 — Open the Setup Wizard
+### Application configuration
 
-Visit:
+The repository provides `config/app.example.php` as a reference. A local `config/app.php` can be used for deployment-specific settings. Keep local configuration and any secrets out of version control.
 
-```text
-https://your-domain.com/setup.php
-```
+## Install as an app
 
-The installer checks the server environment and guides you through the initial configuration.
+Visit your deployed PrivateMail instance over HTTPS in a compatible browser.
 
-Complete the following steps:
+| Platform | Installation |
+| :--- | :--- |
+| Android | Browser menu → Install app / Add to Home screen |
+| iOS | Safari → Share → Add to Home Screen |
+| Desktop | Browser install icon or application menu, when available |
 
-1. Verify server requirements.
-2. Claim the installation using the private setup token.
-3. Create your application password.
-4. Connect your first IMAP mailbox or skip it.
-5. Configure a receiving domain or skip it.
-6. Choose your preferred appearance and refresh interval.
-
-Once completed, you will be redirected to the PrivateMail workspace.
-
----
-
-## Initial Configuration
-
-### Application Authentication
-
-During the initial installation, PrivateMail requires a private setup token and an application password.
-
-The setup token is generated within the application's storage directory.
-
-Access the following file through your hosting File Manager:
-
-```text
-storage/setup-token.php
-```
-
-Copy the token value and use it in the installation wizard.
-
-Keep this token private.
-
-### Application Configuration
-
-The example configuration is located at:
-
-```text
-config/app.example.php
-```
-
-The application can load a local configuration file from:
-
-```text
-config/app.php
-```
-
-The default configuration includes:
-
-- Application name.
-- Authentication configuration.
-- Database location.
-- Session settings.
-- Mail page size.
-- Synchronization interval.
-
-Do not publish credentials, password hashes, or private configuration values.
-
----
-
-## IMAP Configuration
-
-PrivateMail connects to existing mail servers using IMAP.
-
-During mailbox setup, provide the following information:
-
-| Field        | Description                        |
-| ------------ | ---------------------------------- |
-| Mailbox Name | A friendly name for the connection |
-| IMAP Host    | Your mail server hostname          |
-| Port         | IMAP connection port               |
-| Encryption   | SSL/TLS or STARTTLS                |
-| Username     | IMAP account username              |
-| Password     | IMAP account password              |
-| Folder       | Mail folder to synchronize         |
-
-### Common IMAP Ports
-
-| Port | Connection Type    |
-| ---- | ------------------ |
-| 993  | IMAP over SSL/TLS  |
-| 143  | IMAP with STARTTLS |
-
-The actual configuration depends on your email hosting provider.
-
-After entering the connection details, use the connection test before saving the mailbox.
-
----
-
-## Receiving Domain Configuration
-
-To use custom email addresses, your receiving domain must be configured to route incoming mail to a connected mailbox.
-
-### General Workflow
-
-1. Add your domain to PrivateMail.
-2. Configure the receiving mailbox.
-3. Configure the domain's MX records.
-4. Configure catch-all or equivalent routing on your mail server.
-5. Verify that incoming messages reach the connected mailbox.
-6. Start creating email aliases.
-
-### Example
-
-```text
-Domain: example.com
-
-Receiving mailbox:
-inbox@example.net
-
-Generated addresses:
-user001@example.com
-user002@example.com
-support@example.com
-```
-
-The addresses shown above are illustrative examples.
-
-**Note:** PrivateMail manages aliases inside the application. Actual email delivery depends on the external mail server, DNS configuration, and routing rules.
-
----
-
-## Mailbox & Alias Management
-
-### Mailboxes
-
-Connected mailboxes provide the underlying IMAP connections used by PrivateMail.
-
-You can configure multiple mailboxes and organize incoming messages through the unified inbox.
-
-### Aliases
-
-Aliases allow you to create receiving addresses under your configured domains.
-
-The application supports random and custom address generation.
-
-You can also search, sort, copy, open, and delete aliases through the address management interface.
-
----
-
-## Progressive Web App
-
-PrivateMail includes a web app manifest and service worker.
-
-### Installation
-
-Open your PrivateMail domain using a supported browser.
-
-On compatible devices:
-
-- Android: Use the browser's Install App or Add to Home Screen option.
-- Desktop: Use the browser's Install option when available.
-- iOS: Use Safari's Add to Home Screen option.
-
-### PWA Configuration Files
-
-```text
-manifest.json
-sw.js
-offline.html
-assets/pwa.js
-```
-
-The PWA provides an installable interface and offline fallback experience.
-
-**Important:** Offline support does not mean that IMAP synchronization or live email retrieval works without an internet connection.
-
----
+The offline fallback provides an appropriate experience when the network is unavailable. Fetching new email still requires a working connection to your server and mail provider.
 
 ## Security
 
-PrivateMail is designed to keep application access and mailbox configuration under your control.
+The application includes authentication, CSRF checks, session cookie protections and isolated rendering of HTML messages. Self-hosting gives you control of the deployment, but does not guarantee its security.
 
-Implemented security-related mechanisms include:
+Before exposing an installation publicly:
 
-- Application authentication.
-- CSRF token verification.
-- Secure session configuration.
-- HTTP-only session cookies.
-- SameSite cookie policy.
-- Session strict mode.
-- Security-related HTTP response headers.
-- Password-protected initial setup.
-- Setup wizard access restrictions.
-- Isolated email rendering through sandboxed iframes.
+- Enable HTTPS and use a strong, unique password.
+- Ensure `config/`, `database/` and `storage/` cannot be downloaded through the web server.
+- Keep PHP, web-server packages and the application updated.
+- Protect IMAP credentials and backup files; do not commit them to Git.
+- Review active sessions and investigate unfamiliar access.
 
-### Recommended Deployment Practices
+These are deployment recommendations, not a claim of an independent security audit.
 
-For production deployments:
+## Backup and migration
 
-1. Always use HTTPS.
-2. Use a strong, unique application password.
-3. Keep IMAP credentials confidential.
-4. Restrict access to storage and database files.
-5. Never commit private configuration files.
-6. Keep PHP and server software updated.
-7. Maintain encrypted backups.
-8. Avoid exposing setup tokens.
-9. Use an appropriately secured hosting environment.
+Use the application's backup interface (`backup.php`) to export or restore application data. Before moving to another host, keep a separate protected copy of relevant configuration, database and runtime files. Test restoration on the destination before decommissioning the original instance.
 
-PrivateMail is self-hosted software. The security of the overall deployment also depends on your server, hosting configuration, mail provider, and operational practices.
-
----
-
-## Backup & Restore
-
-PrivateMail includes a backup interface.
-
-You can access it through:
-
-```text
-https://your-domain.com/backup.php
-```
-
-Use the available backup and restoration workflow when migrating an installation or recovering application data.
-
-### Backup Recommendations
-
-Keep separate copies of:
-
-- Application database.
-- Required application data.
-- Local configuration.
-- Any additional data required by your deployment.
-
-Never store backups containing mailbox credentials in a publicly accessible directory.
-
----
-
-## Project Structure
-
-The repository is organized into the following main directories and files:
+## Project structure
 
 ```text
 Private-Mail/
-│
-├── api/
-│   └── API endpoints
-│
-├── app/
-│   └── Application services and modules
-│
-├── assets/
-│   ├── CSS stylesheets
-│   ├── JavaScript
-│   ├── Icons
-│   └── UI assets
-│
-├── config/
-│   └── Application configuration
-│
-├── database/
-│   └── SQLite database storage
-│
-├── .htaccess
-│
-├── aliases.php
-├── backup.php
-├── bootstrap.php
-├── index.php
-├── login.php
-├── logout.php
-├── manifest.json
-├── offline.html
-├── sessions.php
-├── settings.php
-├── setup.php
-└── sw.js
+├── api/                 # Application endpoints
+├── app/                 # Backend services
+├── assets/              # Styles, scripts, icons and UI resources
+├── config/              # Configuration templates and settings
+├── database/            # Database-related files
+├── .htaccess            # Apache configuration
+├── index.php            # Inbox workspace
+├── aliases.php          # Address management
+├── settings.php         # Application preferences
+├── sessions.php         # Session management
+├── backup.php           # Backup and restore
+├── setup.php            # Installation wizard
+├── bootstrap.php        # Application initialization
+├── login.php            # Authentication entry point
+├── logout.php           # Sign out
+├── manifest.json        # PWA metadata
+├── offline.html         # Offline fallback
+└── sw.js                # Service worker
 ```
 
-The application may create additional runtime files and directories during installation.
-
----
+Runtime files may be created during installation.
 
 ## Troubleshooting
 
-### Setup Wizard Reports Missing Extensions
+<details>
+<summary><b>Setup reports a missing PHP extension</b></summary>
 
-Check that all required PHP extensions are enabled:
+Check your hosting PHP extension settings and confirm that the web server uses the expected PHP version. The CLI PHP configuration may differ from the web configuration.
 
-```bash
-php -m
-```
+</details>
 
-Make sure the CLI and web-server PHP configurations use compatible extensions.
+<details>
+<summary><b>IMAP connection fails or messages are missing</b></summary>
 
-### Unable to Connect to IMAP
+Check the provider's hostname, authentication requirements, port, encryption mode, mailbox folder and outbound firewall rules. For custom domains, confirm that messages actually reach the connected mailbox before troubleshooting PrivateMail.
 
-Verify:
+</details>
 
-- IMAP hostname.
-- Port number.
-- Username and password.
-- SSL/TLS or STARTTLS configuration.
-- Firewall and outbound network restrictions.
-- IMAP access permissions on your mail provider.
+<details>
+<summary><b>Database or storage errors</b></summary>
 
-### Database or Storage Errors
+Verify directory ownership, write access for the web server and available disk space. Keep sensitive directories inaccessible over HTTP.
 
-Ensure that the application can write to its required directories.
+</details>
 
-Check the permissions and ownership of:
+<details>
+<summary><b>The app installation option is unavailable</b></summary>
 
-```text
-storage/
-database/
-```
+Confirm HTTPS, browser compatibility, manifest availability, service worker registration and valid icon resources.
 
-### Emails Are Not Appearing
-
-Verify:
-
-1. The IMAP account is accessible.
-2. The configured folder exists.
-3. Messages are being delivered to the receiving mailbox.
-4. The mailbox synchronization process can connect successfully.
-5. The receiving domain's MX and catch-all configuration is correct.
-
-### PWA Is Not Installing
-
-Check:
-
-- HTTPS availability.
-- `manifest.json`.
-- Service worker registration.
-- Application icon paths.
-- Browser PWA compatibility.
-
-Clear outdated service worker caches if the application has recently been updated.
-
----
-
-## Development
-
-Contributions, improvements, and bug reports are welcome.
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/AFN4NX/Private-Mail.git
-
-cd Private-Mail
-```
-
-### Create a Development Branch
-
-```bash
-git checkout -b feature/your-feature
-```
-
-### Commit Your Changes
-
-```bash
-git add -A
-
-git commit -m "Add: your feature description"
-```
-
-### Push Your Branch
-
-```bash
-git push origin feature/your-feature
-```
-
-Then open a Pull Request on GitHub.
-
----
+</details>
 
 ## Contributing
 
-If you want to contribute to PrivateMail:
+Feedback, bug reports and improvements are welcome. For proposed changes, open an issue or submit a focused pull request with a clear description and testing notes.
 
-1. Fork the repository.
-2. Create a dedicated feature branch.
-3. Keep changes focused and maintainable.
-4. Follow the existing PHP coding conventions.
-5. Test your changes before submitting.
-6. Provide a clear description of your changes.
-7. Submit a Pull Request.
+- [Report an issue](https://github.com/AFN4NX/Private-Mail/issues/new)
+- [Browse pull requests](https://github.com/AFN4NX/Private-Mail/pulls)
 
-For security-sensitive issues, avoid publishing credentials, private mailbox data, or exploitable details in public reports.
-
----
+Do not include private mailbox data, passwords, setup tokens or other secrets in public reports. Report sensitive security findings privately to the maintainer.
 
 ## License
 
-No license has currently been specified in this repository.
-
-Unless a license is added, the project should not be assumed to grant permission for redistribution, modification, or commercial use.
+No explicit license is currently included in the repository. Public access to the source code does not by itself grant permission to redistribute or modify it. Refer to any license subsequently published by the maintainer.
 
 ---
 
-## Author
+<div align="center">
 
-**AFN4NX**
+**PrivateMail**<br>
+A simpler way to manage the mail you receive.
 
-Developer and maintainer of PrivateMail.
+Developed by [**AFN4NX**](https://github.com/AFN4NX)
 
-- GitHub: [@AFN4NX](https://github.com/AFN4NX)
-- Repository: [AFN4NX/Private-Mail](https://github.com/AFN4NX/Private-Mail)
+If you find this project useful, consider giving it a ⭐.
 
----
+[Back to top](#privatemail)
 
-\<p align="center">   \<strong>PrivateMail\</strong>   \<br>   Your Mail. Your Infrastructure. Your Control.   \<br>\<br>   Built with care by \<a href="[https://github.com/AFN4NX](https://github.com/AFN4NX)">AFN4NX\</a>. \</p>
+</div>
