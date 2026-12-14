@@ -1,0 +1,3 @@
+/* SVG shapes animate independently in animated-icons.js. */
+.pm-icon{overflow:visible}
+@media(prefers-reduced-motion:reduce){.pm-icon,.pm-icon *{animation:none!important}}

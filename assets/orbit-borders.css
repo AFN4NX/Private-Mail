@@ -1,0 +1,17 @@
+/* Thin orbiting accent around the application cards, never the email body. */
+@property --pm-border-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+:where(.premium-sidebar,.premium-topbar,.message-column,.reader,.aliases-content .alias-card,.settings-content .card,.backup-panel,.auth-card,.alias-modal,.alias-delete-dialog,.setup-card){position:relative;isolation:isolate;border-color:color-mix(in srgb,var(--accent) 22%,var(--border-color))}
+:where(.premium-sidebar,.premium-topbar,.message-column,.reader,.aliases-content .alias-card,.settings-content .card,.backup-panel,.auth-card,.alias-modal,.alias-delete-dialog,.setup-card)::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:.5px;opacity:.5;background:conic-gradient(from var(--pm-border-angle),transparent 0deg,transparent 252deg,color-mix(in srgb,var(--accent) 20%,#1b3714) 287deg,color-mix(in srgb,var(--accent) 72%,#224b15) 322deg,transparent 352deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;animation:pm-border-orbit 14s linear infinite}
+.aliases-content .alias-card::before{animation-duration:14s}
+.settings-content .card:nth-child(2n)::before,.aliases-content .alias-card:nth-child(2n)::before{animation-delay:-2s}
+@keyframes pm-border-orbit{to{--pm-border-angle:360deg}}
+@media(prefers-reduced-motion:reduce){:where(.premium-sidebar,.premium-topbar,.message-column,.reader,.aliases-content .alias-card,.settings-content .card,.backup-panel,.auth-card,.alias-modal,.alias-delete-dialog,.setup-card)::before{animation:none}}
+/* IntersectionObserver keeps off-screen and hidden-page border animations idle. */
+.pm-motion-ready :where(.premium-sidebar,.premium-topbar,.message-column,.reader,.aliases-content .alias-card,.settings-content .card,.backup-panel,.auth-card,.alias-modal,.alias-delete-dialog,.setup-card)::before{animation-play-state:paused}
+.pm-motion-ready:not(.pm-page-hidden) :where(.premium-sidebar,.premium-topbar,.message-column,.reader,.aliases-content .alias-card,.settings-content .card,.backup-panel,.auth-card,.alias-modal,.alias-delete-dialog,.setup-card).pm-card-visible::before{animation-play-state:running}
+/* Address card-specific animation shorthand must not override lazy pause. */
+.pm-motion-ready .aliases-content .alias-card::before{animation-play-state:paused}
+.pm-motion-ready:not(.pm-page-hidden) .aliases-content .alias-card.pm-card-visible::before{animation-play-state:running}
+
+/* Persisted user preference also prevents drawing the moving edge. */
+[data-border-animation="off"] :where(.premium-sidebar,.premium-topbar,.message-column,.reader,.aliases-content .alias-card,.settings-content .card,.backup-panel,.auth-card,.alias-modal,.alias-delete-dialog,.setup-card)::before{content:none!important;animation:none!important}
